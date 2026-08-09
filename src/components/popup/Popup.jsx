@@ -1,8 +1,9 @@
 import { useEffect, useCallback, useRef } from "react";
 import styles from "./Popup.module.css";
 
+const TIMEOUT = 4000;
+
 export default function Popup(props) {
-  const TIMEOUT = 4000;
   const timeoutID = useRef(null);
 
   const { setNotification, notification } = props;

@@ -80,9 +80,16 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
   = props`), separada de los datos que describen la notificación (ver también
   la sección de `Sentence.jsx`, donde se originaba el acoplamiento).
 
-- [ ] **`TIMEOUT` declarado dentro del componente**. Es un valor fijo que no
-  depende de props/estado, pero se redeclara en cada render en vez de vivir
-  como constante a nivel de módulo.
+- [x] **`TIMEOUT` declarado dentro del componente** — resuelto. Ahora es una
+  constante a nivel de módulo, fuera de `Popup`, ya que no depende de
+  props/estado.
+
+- [ ] **Array de dependencias obsoleto en `useCallback` de `hidePopup`**. El
+  callback usa `[notification]` como dependencia, pero desde que
+  `setNotification` se desacopló de `notification`, el cuerpo de la función
+  ya no lee `notification` en absoluto — solo usa `setNotification`. Sobra
+  `notification` en el array y falta `setNotification`, que es la dependencia
+  real. Resto del refactor anterior que no se actualizó.
 
 ## `src/components/sentence/Sentence.jsx`
 
