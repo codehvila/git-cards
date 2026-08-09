@@ -5,16 +5,11 @@ export default function Popup(props) {
   const TIMEOUT = 4000;
   const timeoutID = useRef(null);
 
-  const {
-    notification = {
-      text: "Hello!",
-      category: "info",
-    },
-  } = props;
+  const { setNotification, notification } = props;
 
   const hidePopup = useCallback(() => {
     timeoutID.current = setTimeout(() => {
-      notification.setNotification(null);
+      setNotification(null);
     }, TIMEOUT);
   }, [notification]);
 

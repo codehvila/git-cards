@@ -70,7 +70,7 @@ function App() {
       </header>
       <div className="App-content">
         <div className="notification">
-          {notification && <Popup notification={notification} />}
+          {notification && <Popup setNotification={setNotification} notification={notification} />}
         </div>
         <div className="rootfontsize">
           <div>

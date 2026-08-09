@@ -14,7 +14,6 @@ export default function Sentence(props) {
       setNotification({
         text: TEXT_NOTIFICATION,
         category: POPUP_CATEGORY,
-        setNotification,
       });
     } catch (err) {
       console.error("Failed to copy: ", err);

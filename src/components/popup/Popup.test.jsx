@@ -7,29 +7,26 @@ afterEach(() => {
 });
 
 test('renders the notification text', () => {
+  const setNotification = vi.fn();
   render(
-    <Popup notification={{ text: 'Copied!', category: 'info', setNotification: vi.fn() }} />
+    <Popup setNotification={setNotification} notification={{ text: 'Copied!', category: 'info' }} />
   );
   expect(screen.getByText('Copied!')).toBeInTheDocument();
 });
 
 test('applies the CSS class for the notification category', () => {
+  const setNotification = vi.fn();
   render(
-    <Popup notification={{ text: 'Copied!', category: 'info', setNotification: vi.fn() }} />
+    <Popup setNotification={setNotification} notification={{ text: 'Copied!', category: 'info' }} />
   );
   expect(screen.getByText('Copied!')).toHaveClass(styles.alert, styles.info);
-});
-
-test('falls back to the default notification when none is provided', () => {
-  render(<Popup />);
-  expect(screen.getByText('Hello!')).toBeInTheDocument();
 });
 
 test('hides itself by calling setNotification(null) after 4 seconds', () => {
   vi.useFakeTimers();
   const setNotification = vi.fn();
   render(
-    <Popup notification={{ text: 'Copied!', category: 'info', setNotification }} />
+    <Popup setNotification={setNotification} notification={{ text: 'Copied!', category: 'info' }} />
   );
 
   act(() => {
@@ -43,7 +40,7 @@ test('clears the timeout on unmount so setNotification is never called', () => {
   vi.useFakeTimers();
   const setNotification = vi.fn();
   const { unmount } = render(
-    <Popup notification={{ text: 'Copied!', category: 'info', setNotification }} />
+    <Popup setNotification={setNotification} notification={{ text: 'Copied!', category: 'info' }} />
   );
 
   unmount();

@@ -69,17 +69,16 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
 
 ## `src/components/popup/Popup.jsx`
 
-- [ ] **Valor por defecto de `notification` que nunca se usa en la práctica**.
-  `App.jsx` solo renderiza `<Popup>` cuando `notification` ya es truthy
-  (`{notification && <Popup ... />}`), por lo que el objeto por defecto
-  (`"Hello!"` / `"info"`) es efectivamente código muerto.
+- [x] **Valor por defecto de `notification` que nunca se usa en la práctica**
+  — resuelto. Se ha eliminado el objeto por defecto (`"Hello!"` / `"info"`);
+  `App.jsx` sigue siendo el único que renderiza `<Popup>`, y solo cuando
+  `notification` ya es truthy, así que el fallback no aportaba nada.
 
-- [ ] **`notification.setNotification(null)`**: el propio objeto de dominio
-  `notification` lleva embebido un setter de estado de React
-  (`setNotification`) como si fuera un campo más de datos. Mezclar la función
-  de actualización de estado dentro del objeto que representa el dato es un
-  acoplamiento poco idiomático (ver también la sección de `Sentence.jsx`,
-  donde se origina).
+- [x] **`notification.setNotification(null)`** — resuelto. `setNotification`
+  ya no viaja embebido dentro del objeto `notification`; ahora `Popup` la
+  recibe como prop de primer nivel (`const { setNotification, notification }
+  = props`), separada de los datos que describen la notificación (ver también
+  la sección de `Sentence.jsx`, donde se originaba el acoplamiento).
 
 - [ ] **`TIMEOUT` declarado dentro del componente**. Es un valor fijo que no
   depende de props/estado, pero se redeclara en cada render en vez de vivir
@@ -103,11 +102,12 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
 - [x] **`TEXT_NOTIFICACION`** — resuelto. Renombrada a `TEXT_NOTIFICATION`,
   consistente con el resto del fichero en inglés.
 
-- [ ] **`setNotification` incluido dentro del objeto que se pasa a
-  `setNotification({...})`**. El payload de la notificación
-  (`{ text, category, setNotification }`) lleva la propia función setter como
-  campo de datos; es el origen del mismo acoplamiento señalado en
-  `Popup.jsx`.
+- [x] **`setNotification` incluido dentro del objeto que se pasa a
+  `setNotification({...})`** — resuelto. El payload de la notificación ya
+  solo lleva `{ text, category }`; `setNotification` ya no viaja como campo
+  de datos, resolviendo el acoplamiento señalado también en `Popup.jsx`. Los
+  tests de `Popup.test.jsx` se actualizaron al nuevo contrato (`setNotification`
+  como prop de primer nivel en vez de anidada en `notification`).
 
 - [x] **`<>...</>` envolviendo un único elemento** — resuelto. Igual que en
   `Command.jsx`, el `<div className={styles.sentence}>` era el único hijo, así
