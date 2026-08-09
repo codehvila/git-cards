@@ -84,12 +84,11 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
   constante a nivel de módulo, fuera de `Popup`, ya que no depende de
   props/estado.
 
-- [ ] **Array de dependencias obsoleto en `useCallback` de `hidePopup`**. El
-  callback usa `[notification]` como dependencia, pero desde que
-  `setNotification` se desacopló de `notification`, el cuerpo de la función
-  ya no lee `notification` en absoluto — solo usa `setNotification`. Sobra
-  `notification` en el array y falta `setNotification`, que es la dependencia
-  real. Resto del refactor anterior que no se actualizó.
+- [x] **Array de dependencias obsoleto en `useCallback` de `hidePopup`** —
+  resuelto. El array pasó de `[notification]` (que ya no se leía dentro del
+  callback) a `[setNotification]`, la dependencia real: es una prop, así que
+  puede cambiar entre renders. `TIMEOUT` (constante de módulo) y `timeoutID`
+  (objeto `ref`, estable) no necesitan estar en el array.
 
 ## `src/components/sentence/Sentence.jsx`
 

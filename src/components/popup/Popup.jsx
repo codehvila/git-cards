@@ -12,7 +12,7 @@ export default function Popup(props) {
     timeoutID.current = setTimeout(() => {
       setNotification(null);
     }, TIMEOUT);
-  }, [notification]);
+  }, [setNotification]);
 
   useEffect(() => {
     hidePopup();
