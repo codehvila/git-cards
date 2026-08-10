@@ -42,8 +42,12 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
   botones de filtro se importa y usa `Fragment` en un punto donde podría
   usarse la sintaxis abreviada `<>...</>`.
 
-- [ ] **Paréntesis superfluos**. Alrededor de las expresiones asignadas a
-  `cardsFiltered` en el `if/else`.
+- [x] **Paréntesis superfluos** — resuelto. Las expresiones asignadas a
+  `cardsFiltered` en el `if/else` ya no llevan paréntesis envolventes
+  (`cardsFiltered = cardList.filter(...)` / `cardsFiltered = cardList;`).
+  Parece resuelto como efecto colateral de formatear el fichero con
+  Prettier, que reimprime el código omitiendo paréntesis no necesarios para
+  el significado.
 
 ## `src/components/card/Card.jsx`
 
