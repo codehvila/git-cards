@@ -100,7 +100,7 @@ function App() {
           </div>
         </div>
 
-        <Fragment>
+        <>
           <span key={`all-cards`} style={{ fontWeight: "bolder" }}>
             <button onClick={() => setCardFilter(null)}>All cards</button>
             &nbsp;
@@ -114,7 +114,7 @@ function App() {
                 &nbsp;
               </span>
             ))}
-        </Fragment>
+        </>
         <div className="cards-container">
           {cardsFiltered &&
             cardsFiltered.map((card) => (

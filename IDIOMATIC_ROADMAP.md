@@ -38,9 +38,11 @@ nueva sección por fichero a medida que se revisen (componentes, tests, etc.).
   `uniqueCardTypeList &&` como `cardsFiltered &&` comprueban valores que
   nunca pueden ser `null`/`undefined`, siempre son arrays.
 
-- [ ] **`<Fragment>` explícito donde no hace falta `key`**. En el bloque de
-  botones de filtro se importa y usa `Fragment` en un punto donde podría
-  usarse la sintaxis abreviada `<>...</>`.
+- [x] **`<Fragment>` explícito donde no hace falta `key`** — resuelto. El
+  bloque de botones de filtro ahora usa la sintaxis abreviada `<>...</>`, ya
+  que ese Fragment no necesita `key` (no está dentro de un `.map()`). El
+  import de `Fragment` se mantiene por los otros dos usos del fichero, que sí
+  llevan `key`.
 
 - [x] **Paréntesis superfluos** — resuelto. Las expresiones asignadas a
   `cardsFiltered` en el `if/else` ya no llevan paréntesis envolventes
